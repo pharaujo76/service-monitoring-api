@@ -1,0 +1,32 @@
+trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  pythonVersion: '3.12'
+
+steps:
+- task: UsePythonVersion@0
+  inputs:
+    versionSpec: '$(pythonVersion)'
+
+- script: |
+    python -m pip install --upgrade pip
+    pip install -r requirements.txt
+    pip install bandit pip-audit
+  displayName: Install dependencies
+
+- script: pytest -q
+  displayName: Run tests
+
+- script: bandit -r app -q
+  displayName: SAST (Bandit)
+
+- script: pip-audit
+  displayName: Dependency scan
+
+- script: |
+    docker build -t monitoring-api:$(Build.BuildId) .
+  displayName: Build container image
