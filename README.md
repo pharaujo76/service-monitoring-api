@@ -1,12 +1,10 @@
 # Service Monitoring API
 
-API REST para monitoramento de servicos com foco em demonstrar praticas de DevSecOps de forma objetiva no portfolio.
+API REST para monitoramento de servicos com foco em demonstrar praticas de DevSecOps de forma objetiva.
 
 ## Resumo do projeto
 
 Esta API simula um componente real de operacao: servicos registram estado (`healthy`, `degraded`, `down`), a aplicacao armazena historico, calcula uptime e disponibiliza visibilidade operacional.
-
-O objetivo nao e apenas entregar CRUD, e sim mostrar uma entrega completa com seguranca, observabilidade, automacao e execucao em container.
 
 ## Por que essas ferramentas
 
@@ -139,38 +137,9 @@ Onde rodam:
 - `azure-pipelines.yml`: CI no Azure Pipelines.
 - `prometheus.yml`: configuracao de scrape do Prometheus.
 
-## Como publicar isso no portfolio
+## Ideias para evoluir a API:
 
-Sim, da para publicar — e o jeito mais simples e so deixar o codigo publico no GitHub, sem precisar hospedar a API rodando 24/7. Passo a passo:
-
-1. **Suba o repositorio no GitHub como publico.**
-
-   ```powershell
-   git init
-   git add .
-   git commit -m "Service Monitoring API: FastAPI, Docker, CI, observabilidade"
-   git branch -M main
-   git remote add origin https://github.com/SEU_USUARIO/monitoring-api.git
-   git push -u origin main
-   ```
-
-   Depois de criar o repositorio, atualize o badge no topo deste README trocando `SEU_USUARIO/SEU_REPOSITORIO` pelo caminho real — o badge do GitHub Actions vai mostrar "passing" direto na pagina do repositorio, sem o visitante precisar logar em nada.
-
-2. **Deixe o repositorio "auto-explicavel".** O README ja cobre: o que o projeto faz, como rodar, como testar, o que o CI valida. Isso e o suficiente para alguem clonar e rodar em minutos.
-
-3. **Nao precisa de deploy publico para provar que funciona.** Um link de repositorio com CI verde, testes passando e Docker funcional ja demonstra a competencia. Se quiser ir alem, opcoes de deploy gratuito para deixar a API acessivel via URL publica: Railway, Render (free tier) ou Fly.io. Nesse caso, troque a `API_KEY` padrao antes de publicar de verdade.
-
-4. **No LinkedIn/currículo, use o texto pronto em [PORTFOLIO_TEXT.md](PORTFOLIO_TEXT.md).** Ja tem versao curta (para a descricao do repo), media (para o post/README de portfolio) e uma fala de 30-40s para entrevista.
-
-5. **Se for falar disso em entrevista, tenha na ponta da lingua:**
-   - Por que SQLite e nao Postgres (demo simples, sem infra extra) e o que mudaria em producao (Postgres + migrations com Alembic).
-   - Por que `X-API-Key` e nao JWT/OAuth (escopo pequeno e objetivo; JWT seria proximo passo natural).
-   - Como o Prometheus consome o `/metrics` (scrape config em `prometheus.yml`, visivel no `docker-compose`).
-   - O que o pipeline de CI barra: testes falhando, vulnerabilidade critica (`pip-audit`) ou problema de seguranca no codigo (`bandit`).
-
-## Ideias para evoluir (proximos passos, se quiser continuar)
-
-- Adicionar Grafana ao `docker-compose` com um dashboard provisionado lendo do Prometheus (visual bonito para print de portfolio).
+- Adicionar Grafana ao `docker-compose` com um dashboard provisionado lendo do Prometheus.
 - Trocar SQLite por Postgres + Alembic para simular ambiente mais proximo de producao.
 - Adicionar rate limiting nos endpoints de escrita.
 - Adicionar autenticacao mais robusta (JWT) como alternativa ao `X-API-Key`.
