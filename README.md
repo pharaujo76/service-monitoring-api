@@ -1,7 +1,5 @@
 # Service Monitoring API
 
-![CI](https://github.com/SEU_USUARIO/SEU_REPOSITORIO/actions/workflows/ci.yml/badge.svg)
-
 API REST para monitoramento de servicos com foco em demonstrar praticas de DevSecOps de forma objetiva no portfolio.
 
 ## Resumo do projeto
